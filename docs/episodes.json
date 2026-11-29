@@ -105,6 +105,13 @@
     "src": "audio/chapter-15.mp3"
   },
   {
+    "id": "chapter-16",
+    "label": "Chapter 16",
+    "title": "Dragon's Little Block City",
+    "durationSeconds": 781,
+    "src": "audio/chapter-16.mp3"
+  },
+  {
     "id": "birthday-special",
     "label": "Birthday special",
     "title": "Spider-Man's Three Birthday Stars",
