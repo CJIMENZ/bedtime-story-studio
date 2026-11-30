@@ -112,6 +112,13 @@
     "src": "audio/chapter-16.mp3"
   },
   {
+    "id": "chapter-17",
+    "label": "Chapter 17",
+    "title": "The Little Lighthouse Mystery",
+    "durationSeconds": 726,
+    "src": "audio/chapter-17.mp3"
+  },
+  {
     "id": "birthday-special",
     "label": "Birthday special",
     "title": "Spider-Man's Three Birthday Stars",
