@@ -119,6 +119,13 @@
     "src": "audio/chapter-17.mp3"
   },
   {
+    "id": "chapter-18",
+    "label": "Chapter 18",
+    "title": "The Clockwork Cloud Factory",
+    "durationSeconds": 768,
+    "src": "audio/chapter-18.mp3"
+  },
+  {
     "id": "birthday-special",
     "label": "Birthday special",
     "title": "Spider-Man's Three Birthday Stars",
