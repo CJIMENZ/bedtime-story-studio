@@ -6,6 +6,7 @@ const episodeList = document.querySelector("#episodes");
 const label = document.querySelector("#current-label");
 const title = document.querySelector("#current-title");
 const status = document.querySelector("#status");
+const chapter18Videos = document.querySelector("#chapter-18-videos");
 
 function showEpisode(episode, button, play) {
   episodeList.querySelector("[aria-current]")?.removeAttribute("aria-current");
@@ -19,6 +20,7 @@ function showEpisode(episode, button, play) {
   download.href = source;
   download.download = episode.id + ".mp3";
   download.hidden = false;
+  if (chapter18Videos) chapter18Videos.hidden = episode.id !== "chapter-18";
   if (play) {
     audio.play().catch((error) => {
       if (error.name !== "AbortError" && audio.src === source) {
