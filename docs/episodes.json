@@ -126,6 +126,13 @@
     "src": "audio/chapter-18.mp3"
   },
   {
+    "id": "chapter-19",
+    "label": "Chapter 19",
+    "title": "The Rocket and the Moon’s Missing Doorbell",
+    "durationSeconds": 778,
+    "src": "audio/chapter-19.mp3"
+  },
+  {
     "id": "birthday-special",
     "label": "Birthday special",
     "title": "Spider-Man's Three Birthday Stars",
