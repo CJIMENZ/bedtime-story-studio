@@ -123,7 +123,41 @@
     "label": "Chapter 18",
     "title": "The Clockwork Cloud Factory",
     "durationSeconds": 768,
-    "src": "audio/chapter-18.mp3"
+    "src": "audio/chapter-18.mp3",
+    "videos": [
+      {
+        "id": "illustrated-storybook",
+        "label": "Illustrated storybook",
+        "mp4Url": "https://github.com/CJIMENZ/bedtime-story-studio/releases/download/chapter-18-videos/The.Clockwork.Cloud.Factory.-.Full.Storybook.mp4",
+        "release": {
+          "version": "chapter-18-videos",
+          "publishedAt": "2026-12-02T05:21:05Z",
+          "sha256": "5f6478a9b0e20ce7ffb3c33696a28020bea57174d7d3516c23086fb0cfd7c2fe"
+        }
+      },
+      {
+        "id": "blender-story-reel",
+        "label": "Blender story reel",
+        "mp4Url": "https://github.com/CJIMENZ/bedtime-story-studio/releases/download/chapter-18-videos/The.Clockwork.Cloud.Factory.-.Blender.Story.Reel.mp4",
+        "release": {
+          "version": "chapter-18-videos",
+          "publishedAt": "2026-12-02T05:21:05Z",
+          "sha256": "1326dd4a7930250435f7d6f4a78e456b058411ddbe02943776b0d8a1f5177153"
+        }
+      },
+      {
+        "id": "full-storyboard",
+        "label": "Storyboard edition",
+        "mp4Url": "https://github.com/CJIMENZ/bedtime-story-studio/releases/download/chapter-18-videos/The.Clockwork.Cloud.Factory.-.Full.Storyboard.mp4",
+        "release": {
+          "version": "chapter-18-videos",
+          "publishedAt": "2026-12-02T05:21:05Z",
+          "sha256": "70da7185127ec9c28f438b6cf556f3beacb9164939fd70dae574fd358bdbd55d"
+        },
+        "youtubeUrl": "https://www.youtube.com/watch?v=ar7j20IxAno",
+        "youtubeVerifiedOn": "2026-12-04"
+      }
+    ]
   },
   {
     "id": "chapter-19",
