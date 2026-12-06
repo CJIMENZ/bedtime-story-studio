@@ -9,7 +9,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1sKo8SOJZ__TU0OTIdJPhYmbqDHGbkv3W/view"
       }
     ]
   },
@@ -18,7 +19,15 @@
     "label": "Chapter 2",
     "title": "The Train That Went Around Twice",
     "durationSeconds": 795,
-    "src": "audio/chapter-02.mp3"
+    "src": "audio/chapter-02.mp3",
+    "videos": [
+      {
+        "id": "review-cut",
+        "availability": "private",
+        "kind": "review",
+        "driveUrl": "https://drive.google.com/file/d/1irwGNy-wWnNkHs2jOpP53KP-yFGxbHQP/view"
+      }
+    ]
   },
   {
     "id": "chapter-03",
@@ -30,7 +39,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1T78jcMo-EvyqzVfnhk_Dcxix53PVIaqV/view"
       }
     ]
   },
@@ -44,7 +54,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1rCwBj5WzohiujW5BjRP4QUpRgVDE-foZ/view"
       }
     ]
   },
@@ -65,7 +76,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/18z7Wh3pHPOJqIGarrlKiFoZDpj2ngUqj/view"
       }
     ]
   },
@@ -79,7 +91,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1nrwDbZFAW31vpdxN5gDWZilfvVQ0jjGu/view"
       }
     ]
   },
@@ -107,7 +120,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1k7M4ROClN6O3NtJvHMVQUNQ7buZ-t7mC/view"
       }
     ]
   },
@@ -121,7 +135,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/10qaDMIBNM1_AdNHRUyzN1888L1z-ZtOq/view"
       }
     ]
   },
@@ -135,7 +150,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1UcaGQnQ7yTbmJ17i27SQMoOQ-MIfr85s/view"
       }
     ]
   },
@@ -149,7 +165,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/160CNOW2zu51d5Yb5BeFjLl6eOm8KmwUx/view"
       }
     ]
   },
@@ -163,7 +180,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1eU6Mdn9ayEEVN7cfrrY16gGUaxdQ-EKQ/view"
       }
     ]
   },
@@ -177,7 +195,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1eF5oNH54zucxn73xRiAj2oWk-l1M4Q9V/view"
       }
     ]
   },
@@ -191,7 +210,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1GsQrpGrx5yvMMLChthZ10O7e_pdDLqZf/view"
       }
     ]
   },
@@ -205,7 +225,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1MM5pDrGul1dId1CUdRSvRpq88BAMwFpQ/view"
       }
     ]
   },
@@ -225,7 +246,8 @@
           "version": "chapter-18-videos",
           "publishedAt": "2026-12-02T05:21:05Z",
           "sha256": "5f6478a9b0e20ce7ffb3c33696a28020bea57174d7d3516c23086fb0cfd7c2fe"
-        }
+        },
+        "driveUrl": "https://drive.google.com/file/d/1cgH4_FbYV9p8RuwX7AaCPbZNA79VkwcC/view"
       },
       {
         "id": "blender-story-reel",
@@ -235,7 +257,8 @@
           "version": "chapter-18-videos",
           "publishedAt": "2026-12-02T05:21:05Z",
           "sha256": "1326dd4a7930250435f7d6f4a78e456b058411ddbe02943776b0d8a1f5177153"
-        }
+        },
+        "driveUrl": "https://drive.google.com/file/d/1-BT8UlX3409lsWaaH03vLZfAhmUXRd8N/view"
       },
       {
         "id": "full-storyboard",
@@ -247,7 +270,20 @@
         },
         "youtubeUrl": "https://www.youtube.com/watch?v=ar7j20IxAno",
         "youtubeTitle": "Chapter 18: The Clockwork Cloud Factory | Full Storyboard",
-        "youtubeVerifiedOn": "2026-12-04"
+        "youtubeVerifiedOn": "2026-12-04",
+        "driveUrl": "https://drive.google.com/file/d/1DSmSqS-u2h5zD5HnCvVJGej2AGzt-jcg/view"
+      },
+      {
+        "id": "screening-preview",
+        "availability": "private",
+        "kind": "screening",
+        "driveUrl": "https://drive.google.com/file/d/1TwFUSC355uoxDeMiKw5o8BYDulog3oox/view"
+      },
+      {
+        "id": "narrated-preview",
+        "availability": "private",
+        "kind": "preview",
+        "driveUrl": "https://drive.google.com/file/d/124IC7M3_-Ajw2SgVFhsPbS0yxHHSm57V/view"
       }
     ]
   },
@@ -261,7 +297,8 @@
       {
         "id": "full-storyboard",
         "availability": "private",
-        "kind": "storyboard"
+        "kind": "storyboard",
+        "driveUrl": "https://drive.google.com/file/d/1c4cie8Fby33OxJCuuuIQJiBkT8sZUDDH/view"
       }
     ]
   },

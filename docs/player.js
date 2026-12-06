@@ -11,6 +11,7 @@ const currentFinalSection = document.querySelector("#current-final");
 const currentFinalLink = document.querySelector("#current-final-link");
 const videoList = document.querySelector("#episode-video-list");
 const releaseAssetUrl = /^https:\/\/github\.com\/CJIMENZ\/bedtime-story-studio\/releases\/download\/[A-Za-z0-9_-][A-Za-z0-9._-]*\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.mp4$/;
+const driveFileUrl = /^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]{20,}\/view$/;
 const youtubeWatchUrl = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/;
 
 function matchesUrl(value, pattern) {
@@ -54,58 +55,39 @@ const privateLabels = new Map([
   ["storyboard", "Storyboard"],
   ["cinematic", "Cinematic"],
   ["legacy", "Legacy cut"],
+  ["review", "Review cut"],
+  ["screening", "Screening cut"],
+  ["preview", "Preview cut"],
 ]);
 
-const privateIndexUrl = "https://docs.google.com/document/d/1ppw18CkCLZhEx5ikhCrNZLcL5MxcMcrYUl_VcL0-PDY/edit";
-// Heading IDs from the restricted footage index. Catalog entries cannot set destinations.
-const privateIndexHeadings = new Map([
-  ["chapter-01", "h.t4rcj2uaetsn"],
-  ["chapter-02", "h.r95gt7o4y9th"],
-  ["chapter-03", "h.sf3svms12x21"],
-  ["chapter-04", "h.uxx9k9v63t6f"],
-  ["chapter-05", "h.h78zist921o5"],
-  ["chapter-06", "h.hskpbhjf2gjw"],
-  ["chapter-07", "h.ncjywcbcnxyu"],
-  ["chapter-08", "h.eowmxx9z1kp6"],
-  ["chapter-09", "h.yktfvjslqnt"],
-  ["chapter-10", "h.x985vx4ofzgk"],
-  ["chapter-11", "h.xcybcaaw2ijy"],
-  ["chapter-12", "h.bu5q4sin7mc3"],
-  ["chapter-13", "h.sbxi48be5syt"],
-  ["chapter-14", "h.dt4ss3bruyp0"],
-  ["chapter-15", "h.qz03h1qm8ejj"],
-  ["chapter-16", "h.qrm4gtefjjc2"],
-  ["chapter-17", "h.q45bcn4gjndx"],
-  ["chapter-18", "h.g365ymufqf7p"],
-  ["chapter-19", "h.yhfuzjxjizn2"],
-  ["chapter-20", "h.tsjugvysp1e1"],
-]);
-
-function privateVersion(edition, chapterId, position) {
-  const heading = privateIndexHeadings.get(chapterId);
-  const href = heading ? `${privateIndexUrl}#heading=${heading}` : privateIndexUrl;
+function driveAction(label, url, position, accessibleLabel = label) {
+  const action = document.createElement("div");
+  action.className = "episode-video-links";
   const note = document.createElement("small");
-  note.id = `private-version-sign-in-${position}`;
-  note.textContent = "Google sign-in required";
-  const link = videoLink(`${edition} · Private archive`, href);
+  note.id = `version-drive-access-${position}`;
+  note.textContent = "Drive access required";
+  const link = videoLink(label, url);
+  link.setAttribute("aria-label", accessibleLabel);
   link.setAttribute("aria-describedby", note.id);
-  return [link, note];
+  action.append(link, note);
+  return action;
 }
 
 function videoEditions(episode) {
   const editions = new Map();
   for (const entry of Array.isArray(episode.videos) ? episode.videos : []) {
     if (typeof entry?.id !== "string" || !entry.id.trim() || editions.has(entry.id)) continue;
+    const driveUrl = matchesUrl(entry.driveUrl, driveFileUrl) ? entry.driveUrl : null;
     if (entry.availability === "private") {
       const label = privateLabels.get(entry.kind);
-      if (label) editions.set(entry.id, { id: entry.id, label, private: true });
+      if (label && driveUrl) editions.set(entry.id, { id: entry.id, label, private: true, driveUrl });
       continue;
     }
     if (entry.availability !== undefined && entry.availability !== "public") continue;
     if (typeof entry.label !== "string" || !entry.label.trim()) continue;
     const mp4Url = matchesUrl(entry.mp4Url, releaseAssetUrl) ? entry.mp4Url : null;
     const youtubeUrl = matchesUrl(entry.youtubeUrl, youtubeWatchUrl) ? entry.youtubeUrl : null;
-    if (mp4Url || youtubeUrl) editions.set(entry.id, { id: entry.id, label: entry.label, mp4Url, youtubeUrl });
+    if (mp4Url || youtubeUrl) editions.set(entry.id, { id: entry.id, label: entry.label, mp4Url, youtubeUrl, driveUrl });
   }
   return editions;
 }
@@ -130,8 +112,9 @@ function showVideos(episode) {
     const links = document.createElement("div");
     links.className = "episode-video-links";
     if (entry.private) {
-      links.append(...privateVersion(entry.label, episode.id, videoList.childElementCount));
-      item.append(links);
+      if (seenUrls.has(entry.driveUrl)) continue;
+      seenUrls.add(entry.driveUrl);
+      item.append(driveAction(`${entry.label} · Open in Drive`, entry.driveUrl, videoList.childElementCount));
     } else {
       if (entry.mp4Url && !seenUrls.has(entry.mp4Url)) {
         seenUrls.add(entry.mp4Url);
@@ -147,8 +130,13 @@ function showVideos(episode) {
         note.textContent = `${entry.label} · Current final`;
         links.prepend(note);
       }
-      if (!links.childElementCount) continue;
-      item.prepend(links);
+      if (entry.driveUrl && !seenUrls.has(entry.driveUrl)) {
+        seenUrls.add(entry.driveUrl);
+        item.append(driveAction("Open in Drive", entry.driveUrl, videoList.childElementCount,
+          `Open ${entry.label} in Drive`));
+      }
+      if (!links.childElementCount && !item.childElementCount) continue;
+      if (links.childElementCount) item.prepend(links);
     }
     videoList.append(item);
   }

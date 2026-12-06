@@ -18,7 +18,7 @@ Give each distinct cut a stable `id` in the episode's `videos` array in [the pub
 
 Set `currentFinal` to the ID of the edition to feature. When a verified cinematic cut takes over, change the pointer and leave the earlier storyboard in `videos`. Keep the episode ID and audio metadata. An episode without a selected public YouTube edition has no Current final link.
 
-If the release catalog approves showing the availability of an owner-private cut, use a generic stable ID and only `availability: "private"` and `kind: "storyboard"`, `"cinematic"`, or `"legacy"`. The site supplies the neutral label. Keep private URLs, storage IDs and internal titles in the private release record.
+For an approved Drive cut, add a canonical `driveUrl` in the form `https://drive.google.com/file/d/FILE_ID/view` only after verifying its restrictive permissions. For Drive-only cuts, use a generic stable ID with `availability: "private"` and a neutral `kind`. The player generates the label and opens Drive under the file’s existing permissions. Keep checksums, permission details and internal titles in the private release record.
 
 ### Three release receipts
 
@@ -26,4 +26,4 @@ If the release catalog approves showing the availability of an owner-private cut
 2. **YouTube.** Confirm Public visibility in Studio and open the watch page signed out. Match the final cut, chapter number, and title on the [series channel](https://www.youtube.com/@aicoffeeshopdev). Verify that the same watch ID appears once in the [bedtime playlist](https://www.youtube.com/playlist?list=PLHd-1FKKZ91M). Record the watch ID, playlist membership, and verification date.
 3. **Pages.** Run `node --test tests/*.test.cjs` before review. After deployment, select the chapter on [Pages](https://cjimenz.github.io/bedtime-story-studio/), open its watch link, and check the audio player and MP3 download. Record the deployed commit and checked page.
 
-Catalog edits are manual and do not upload or publish media. Keep drafts, guessed links, and private Drive URLs out of the repository. Chapter 18's two existing MP4 editions remain playable and the full storyboard's original release receipt stays in the catalog. Future storyboards use YouTube links.
+Catalog edits are manual and do not upload or publish media. Keep drafts, guessed links, unapproved Drive URLs, and internal records out of the repository. Chapter 18's two existing MP4 editions remain playable and the full storyboard's original release receipt stays in the catalog. Future storyboards use YouTube links.
