@@ -66,19 +66,30 @@ test("rotating Current final keeps both versions and the exact same MP3", () => 
   assert.equal(ui.get("download").download, "chapter-99.mp3");
 });
 
-test("a private entry renders only its neutral label and cannot be current", () => {
+test("a private edition links only to the trusted index and cannot be current", () => {
   const ui = player();
   const privateVideo = {
     ...storyboard, availability: "private", kind: "legacy",
     label: "INTERNAL TITLE", mp4Url: new URL("file/d/synthetic-private-id", "https://drive.google.com/").href,
   };
-  ui.select({ ...chapter, videos: [privateVideo], currentFinal: privateVideo.id });
+  const index = "https://docs.google.com/document/d/1ppw18CkCLZhEx5ikhCrNZLcL5MxcMcrYUl_VcL0-PDY/edit";
+  assert.ok(readFileSync(require.resolve("../docs/index.html"), "utf8").includes(`href="${index}"`));
+  ui.select({ ...chapter, id: "chapter-19", videos: [privateVideo], currentFinal: privateVideo.id });
   assert.equal(ui.get("current-final").hidden, true);
   assert.equal(ui.get("current-final-link").href, undefined);
   const versions = ui.get("episode-video-list");
-  assert.equal(versions.children[0].textContent, "Legacy cut · Private archive");
-  assert.deepEqual(versions.querySelectorAll("a"), []);
+  const [link] = versions.querySelectorAll("a");
+  const [note] = versions.querySelectorAll("small");
+  assert.equal(versions.querySelectorAll("a").length, 1);
+  assert.equal(link.textContent, "Legacy cut · Private archive");
+  assert.equal(link.href, index + "#heading=h.yhfuzjxjizn2");
+  assert.equal(note.textContent, "Google sign-in required");
+  assert.equal(link["aria-describedby"], note.id);
   assert.deepEqual(versions.querySelectorAll("video"), []);
+  ui.select({ ...chapter, id: "chapter-11", videos: [privateVideo] });
+  assert.equal(versions.querySelectorAll("a")[0].href, index + "#heading=h.xcybcaaw2ijy");
+  ui.select({ ...chapter, id: "chapter-99#heading=h.evil", videos: [privateVideo] });
+  assert.equal(versions.querySelectorAll("a")[0].href, index);
 });
 
 test("old catalogs keep their version links and malformed or absent currents clear the link", () => {

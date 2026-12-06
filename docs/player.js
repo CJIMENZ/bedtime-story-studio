@@ -56,6 +56,42 @@ const privateLabels = new Map([
   ["legacy", "Legacy cut"],
 ]);
 
+const privateIndexUrl = "https://docs.google.com/document/d/1ppw18CkCLZhEx5ikhCrNZLcL5MxcMcrYUl_VcL0-PDY/edit";
+// Heading IDs from the restricted footage index. Catalog entries cannot set destinations.
+const privateIndexHeadings = new Map([
+  ["chapter-01", "h.t4rcj2uaetsn"],
+  ["chapter-02", "h.r95gt7o4y9th"],
+  ["chapter-03", "h.sf3svms12x21"],
+  ["chapter-04", "h.uxx9k9v63t6f"],
+  ["chapter-05", "h.h78zist921o5"],
+  ["chapter-06", "h.hskpbhjf2gjw"],
+  ["chapter-07", "h.ncjywcbcnxyu"],
+  ["chapter-08", "h.eowmxx9z1kp6"],
+  ["chapter-09", "h.yktfvjslqnt"],
+  ["chapter-10", "h.x985vx4ofzgk"],
+  ["chapter-11", "h.xcybcaaw2ijy"],
+  ["chapter-12", "h.bu5q4sin7mc3"],
+  ["chapter-13", "h.sbxi48be5syt"],
+  ["chapter-14", "h.dt4ss3bruyp0"],
+  ["chapter-15", "h.qz03h1qm8ejj"],
+  ["chapter-16", "h.qrm4gtefjjc2"],
+  ["chapter-17", "h.q45bcn4gjndx"],
+  ["chapter-18", "h.g365ymufqf7p"],
+  ["chapter-19", "h.yhfuzjxjizn2"],
+  ["chapter-20", "h.tsjugvysp1e1"],
+]);
+
+function privateVersion(edition, chapterId, position) {
+  const heading = privateIndexHeadings.get(chapterId);
+  const href = heading ? `${privateIndexUrl}#heading=${heading}` : privateIndexUrl;
+  const note = document.createElement("small");
+  note.id = `private-version-sign-in-${position}`;
+  note.textContent = "Google sign-in required";
+  const link = videoLink(`${edition} · Private archive`, href);
+  link.setAttribute("aria-describedby", note.id);
+  return [link, note];
+}
+
 function videoEditions(episode) {
   const editions = new Map();
   for (const entry of Array.isArray(episode.videos) ? episode.videos : []) {
@@ -94,7 +130,8 @@ function showVideos(episode) {
     const links = document.createElement("div");
     links.className = "episode-video-links";
     if (entry.private) {
-      item.textContent = `${entry.label} · Private archive`;
+      links.append(...privateVersion(entry.label, episode.id, videoList.childElementCount));
+      item.append(links);
     } else {
       if (entry.mp4Url && !seenUrls.has(entry.mp4Url)) {
         seenUrls.add(entry.mp4Url);
