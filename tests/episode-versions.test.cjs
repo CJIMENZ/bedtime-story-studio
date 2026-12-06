@@ -22,6 +22,7 @@ class Element {
   setAttribute(name, value) { this[name] = value; }
   removeAttribute(name) { delete this[name]; }
   addEventListener() {}
+  pause() {}
 }
 
 function player() {
@@ -66,30 +67,40 @@ test("rotating Current final keeps both versions and the exact same MP3", () => 
   assert.equal(ui.get("download").download, "chapter-99.mp3");
 });
 
-test("a private edition links only to the trusted index and cannot be current", () => {
+test("verified cuts render one direct Drive action per row under existing permissions", () => {
   const ui = player();
-  const privateVideo = {
-    ...storyboard, availability: "private", kind: "legacy",
-    label: "INTERNAL TITLE", mp4Url: new URL("file/d/synthetic-private-id", "https://drive.google.com/").href,
-  };
-  const index = "https://docs.google.com/document/d/1ppw18CkCLZhEx5ikhCrNZLcL5MxcMcrYUl_VcL0-PDY/edit";
-  assert.ok(readFileSync(require.resolve("../docs/index.html"), "utf8").includes(`href="${index}"`));
-  ui.select({ ...chapter, id: "chapter-19", videos: [privateVideo], currentFinal: privateVideo.id });
-  assert.equal(ui.get("current-final").hidden, true);
-  assert.equal(ui.get("current-final-link").href, undefined);
-  const versions = ui.get("episode-video-list");
-  const [link] = versions.querySelectorAll("a");
-  const [note] = versions.querySelectorAll("small");
-  assert.equal(versions.querySelectorAll("a").length, 1);
-  assert.equal(link.textContent, "Legacy cut · Private archive");
-  assert.equal(link.href, index + "#heading=h.yhfuzjxjizn2");
-  assert.equal(note.textContent, "Google sign-in required");
-  assert.equal(link["aria-describedby"], note.id);
-  assert.deepEqual(versions.querySelectorAll("video"), []);
-  ui.select({ ...chapter, id: "chapter-11", videos: [privateVideo] });
-  assert.equal(versions.querySelectorAll("a")[0].href, index + "#heading=h.xcybcaaw2ijy");
-  ui.select({ ...chapter, id: "chapter-99#heading=h.evil", videos: [privateVideo] });
-  assert.equal(versions.querySelectorAll("a")[0].href, index);
+  const catalog = require("../docs/episodes.json");
+  for (const [id, fileId] of [
+    ["chapter-11", "10qaDMIBNM1_AdNHRUyzN1888L1z-ZtOq"],
+    ["chapter-19", "1c4cie8Fby33OxJCuuuIQJiBkT8sZUDDH"],
+  ]) {
+    const episode = catalog.find(entry => entry.id === id);
+    const [video] = episode.videos;
+    ui.select({ ...episode, videos: [video, { ...video, id: "copy" }], currentFinal: video.id });
+    assert.equal(ui.get("current-final").hidden, true);
+    assert.equal(ui.get("current-final-link").href, undefined);
+    const versions = ui.get("episode-video-list");
+    assert.equal(versions.childElementCount, 1);
+    const [link] = versions.querySelectorAll("a");
+    const [note] = versions.querySelectorAll("small");
+    assert.equal(link.textContent, "Storyboard · Open in Drive");
+    assert.equal(link.href, `https://drive.google.com/file/d/${fileId}/view`);
+    assert.equal(note.textContent, "Drive access required");
+    assert.equal(link["aria-describedby"], note.id);
+    assert.deepEqual(versions.querySelectorAll("video"), []);
+  }
+
+  ui.select(catalog.find(entry => entry.id === "chapter-18"));
+  assert.equal(ui.get("current-final-link").href, "https://www.youtube.com/watch?v=ar7j20IxAno");
+  assert.equal(ui.get("episode-video-list").childElementCount, 5);
+  assert.equal(ui.get("episode-video-list").querySelectorAll("video").length, 2);
+
+  ui.select(catalog.find(entry => entry.id === "chapter-09"));
+  assert.equal(ui.get("episode-videos").hidden, true);
+  assert.deepEqual(ui.get("episode-video-list").querySelectorAll("a"), []);
+  for (const file of ["index.html", "player.js", "episodes.json"]) {
+    assert.doesNotMatch(readFileSync(require.resolve("../docs/" + file), "utf8"), /docs\.google\.com/);
+  }
 });
 
 test("old catalogs keep their version links and malformed or absent currents clear the link", () => {
