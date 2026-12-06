@@ -12,12 +12,14 @@ The player streams the full chapters and offers a separate MP3 download for each
 
 The catalog is the interface for the generation pipeline. The player loads it at runtime.
 
-## Add a released video edition
+## Link a released storyboard
 
-Add a `videos` array to the episode's existing entry in [`docs/episodes.json`](docs/episodes.json). Give each edition a stable `id` within the episode and a short `label` for its links and player. The episode keeps its existing ID and audio fields.
+Add a `full-storyboard` edition to the existing episode's `videos` array in [`docs/episodes.json`](docs/episodes.json). Use `label: "Storyboard edition"`, the canonical public `youtubeUrl` (`https://www.youtube.com/watch?v=VIDEO_ID`), the exact verified `youtubeTitle` (`Chapter N: EPISODE_TITLE | Full Storyboard`), and `youtubeVerifiedOn` (UTC date, `YYYY-MM-DD`). Keep the episode ID and audio fields. Each YouTube video ID appears once in the catalog.
 
-- For an MP4, use the public GitHub Release asset's canonical `browser_download_url` as `mp4Url`. Use this repository's `https://github.com/CJIMENZ/bedtime-story-studio/releases/download/` path with the release tag and `.mp4` filename. Use letters, digits, dots, hyphens, and underscores for asset names and tags, starting with a letter, digit, hyphen, or underscore.
-- Record the release tag in `release.version`, its UTC publication timestamp in `release.publishedAt`, and the asset checksum in `release.sha256` when available. Use a new version for a revised file and preserve prior release assets.
-- Add `youtubeUrl` only after verifying the corresponding public video. Use the canonical `https://www.youtube.com/watch?v=VIDEO_ID` link and record the UTC verification date in `youtubeVerifiedOn` as `YYYY-MM-DD`.
+### Three release receipts
 
-Each edition can have an MP4, a YouTube link, or both. The page loads the MP4 player when the viewer opens it and keeps the direct links available. Keep drafts and private storage URLs out of the public catalog.
+1. **Private Drive.** Confirm that the approved final master opens for its authorized owner. Record the file ID, version, checksum, and access check in the private release record.
+2. **YouTube.** Confirm Public visibility in Studio and open the watch page signed out. Match the final cut, chapter number, and title on the [series channel](https://www.youtube.com/@aicoffeeshopdev). Verify that the same watch ID appears once in the [bedtime playlist](https://www.youtube.com/playlist?list=PLHd-1FKKZ91M). Record the watch ID, playlist membership, and verification date.
+3. **Pages.** Run `node --test tests/video-catalog.test.cjs` before review. After deployment, select the chapter on [Pages](https://cjimenz.github.io/bedtime-story-studio/), open its watch link, and check the audio player and MP3 download. Record the deployed commit and checked page.
+
+Catalog edits are manual and do not upload or publish media. Keep drafts, guessed links, and private Drive URLs out of the repository. Chapter 18's two existing MP4 editions remain playable and the full storyboard's original release receipt stays in the catalog. Future storyboards use YouTube links.

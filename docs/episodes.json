@@ -148,13 +148,13 @@
       {
         "id": "full-storyboard",
         "label": "Storyboard edition",
-        "mp4Url": "https://github.com/CJIMENZ/bedtime-story-studio/releases/download/chapter-18-videos/The.Clockwork.Cloud.Factory.-.Full.Storyboard.mp4",
         "release": {
           "version": "chapter-18-videos",
           "publishedAt": "2026-12-02T05:21:05Z",
           "sha256": "70da7185127ec9c28f438b6cf556f3beacb9164939fd70dae574fd358bdbd55d"
         },
         "youtubeUrl": "https://www.youtube.com/watch?v=ar7j20IxAno",
+        "youtubeTitle": "Chapter 18: The Clockwork Cloud Factory | Full Storyboard",
         "youtubeVerifiedOn": "2026-12-04"
       }
     ]
