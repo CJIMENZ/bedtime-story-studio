@@ -1,0 +1,68 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const catalog = require("../docs/episodes.json");
+
+const releaseBase = "https://github.com/CJIMENZ/bedtime-story-studio/releases/download/chapter-18-videos/";
+const legacyAssets = new Map([
+  ["illustrated-storybook", releaseBase + "The.Clockwork.Cloud.Factory.-.Full.Storybook.mp4"],
+  ["blender-story-reel", releaseBase + "The.Clockwork.Cloud.Factory.-.Blender.Story.Reel.mp4"],
+]);
+
+function checkCatalog(episodes) {
+  const videoIds = new Set();
+  const episodeIds = new Set();
+  for (const episode of episodes) {
+    assert.ok(!episodeIds.has(episode.id), "duplicate episode ID");
+    episodeIds.add(episode.id);
+    const editions = new Set();
+    for (const video of episode.videos ?? []) {
+      assert.ok(video.id && video.label && !editions.has(video.id), "invalid or duplicate edition");
+      editions.add(video.id);
+      const legacyUrl = episode.id === "chapter-18" && legacyAssets.get(video.id);
+      if (legacyUrl) {
+        assert.equal(video.mp4Url, legacyUrl, "existing MP4 edition changed");
+        assert.ok(!Object.hasOwn(video, "youtubeUrl"), "unexpected link on historical edition");
+        continue;
+      }
+      assert.ok(!Object.hasOwn(video, "mp4Url"), "new video must use YouTube only");
+      assert.equal(video.id, "full-storyboard");
+      const watch = /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})$/.exec(video.youtubeUrl);
+      assert.ok(watch && watch[0] === video.youtubeUrl, "use a canonical YouTube watch URL");
+      assert.ok(!videoIds.has(watch[1]), "duplicate YouTube video ID");
+      videoIds.add(watch[1]);
+      const chapter = /^chapter-(\d+)$/.exec(episode.id);
+      assert.ok(chapter, "storybook requires a numbered chapter");
+      assert.equal(video.youtubeTitle, `Chapter ${Number(chapter[1])}: ${episode.title} | Full Storyboard`);
+      assert.match(video.youtubeVerifiedOn, /^\d{4}-\d{2}-\d{2}$/);
+      assert.equal(new Date(video.youtubeVerifiedOn).toISOString().slice(0, 10), video.youtubeVerifiedOn);
+    }
+  }
+}
+
+test("catalog permits only distinct YouTube storyboards and the existing MP4 editions", () => {
+  checkCatalog(catalog);
+  const { videos } = catalog.find(episode => episode.id === "chapter-18");
+  assert.deepEqual(videos.map(video => video.id), [...legacyAssets.keys(), "full-storyboard"]);
+  const storyboard = videos.at(-1);
+  assert.equal(storyboard.youtubeUrl, "https://www.youtube.com/watch?v=ar7j20IxAno");
+  assert.equal(storyboard.release.sha256, "70da7185127ec9c28f438b6cf556f3beacb9164939fd70dae574fd358bdbd55d");
+});
+
+test("future chapter mapping rejects duplicate IDs, private URLs, MP4s and title mismatches", () => {
+  const episode = { id: "chapter-99", title: "Synthetic Story" };
+  const storyboard = {
+    id: "full-storyboard",
+    label: "Storyboard edition",
+    youtubeUrl: "https://www.youtube.com/watch?v=fixture0001",
+    youtubeTitle: "Chapter 99: Synthetic Story | Full Storyboard",
+    youtubeVerifiedOn: "2026-12-06",
+  };
+  const withVideo = (changes = {}) => [...catalog, { ...episode, videos: [{ ...storyboard, ...changes }] }];
+  assert.doesNotThrow(() => checkCatalog(withVideo()));
+  assert.throws(() => checkCatalog(withVideo({ youtubeUrl: "https://www.youtube.com/watch?v=ar7j20IxAno" })), /duplicate YouTube/);
+  for (const youtubeUrl of ["https://drive.google.com/file/d/private", "https://www.youtube.com/watch?v=fixture0001&autoplay=1"]) {
+    assert.throws(() => checkCatalog(withVideo({ youtubeUrl })), /canonical YouTube/);
+  }
+  assert.throws(() => checkCatalog(withVideo({ mp4Url: releaseBase + "duplicate.mp4" })), /YouTube only/);
+  assert.throws(() => checkCatalog(withVideo({ youtubeTitle: "Wrong chapter" })), /Synthetic Story/);
+});
