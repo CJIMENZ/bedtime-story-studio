@@ -56,13 +56,10 @@ function checkCatalog(episodes) {
   }
 }
 
-test("catalog preserves Chapter 18’s public links and leaves Chapter 19 without a release", () => {
+test("catalog preserves Chapter 18’s public links", () => {
   checkCatalog(catalog);
   const { videos, currentFinal } = catalog.find(episode => episode.id === "chapter-18");
   assert.equal(currentFinal, "full-storyboard");
-  const chapter19 = catalog.find(episode => episode.id === "chapter-19");
-  assert.equal(chapter19.currentFinal, undefined);
-  assert.equal(chapter19.videos, undefined);
   assert.deepEqual(videos.map(video => video.id), [...legacyAssets.keys(), "full-storyboard"]);
   const storyboard = videos.at(-1);
   assert.equal(storyboard.youtubeUrl, "https://www.youtube.com/watch?v=ar7j20IxAno");
@@ -89,7 +86,7 @@ test("future chapter mapping rejects duplicate IDs, private URLs, MP4s and title
 });
 
 test("a private edition cannot supply a URL or arbitrary label", () => {
-  const privateCut = { id: "offline-legacy", kind: "legacy", availability: "private" };
+  const privateCut = { id: "full-storyboard", kind: "storyboard", availability: "private" };
   const episode = { id: "chapter-99", videos: [privateCut] };
   assert.doesNotThrow(() => checkCatalog([episode]));
   assert.throws(() => checkCatalog([{ ...episode, currentFinal: privateCut.id }]), /public YouTube/);

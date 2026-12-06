@@ -4,7 +4,14 @@
     "label": "Chapter 1",
     "title": "The Orange Star Crystal",
     "durationSeconds": 712,
-    "src": "audio/chapter-01.mp3"
+    "src": "audio/chapter-01.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-02",
@@ -18,14 +25,28 @@
     "label": "Chapter 3",
     "title": "The Great Galaxy Rally",
     "durationSeconds": 703,
-    "src": "audio/chapter-03.mp3"
+    "src": "audio/chapter-03.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-04",
     "label": "Chapter 4",
     "title": "The Floating Dinosaur Playground",
     "durationSeconds": 628,
-    "src": "audio/chapter-04.mp3"
+    "src": "audio/chapter-04.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-05",
@@ -39,14 +60,28 @@
     "label": "Chapter 6",
     "title": "The Popcorn Mountain Mystery",
     "durationSeconds": 779,
-    "src": "audio/chapter-06.mp3"
+    "src": "audio/chapter-06.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-07",
     "label": "Chapter 7",
     "title": "The Secret of the Rainbow Cave",
     "durationSeconds": 802,
-    "src": "audio/chapter-07.mp3"
+    "src": "audio/chapter-07.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-08",
@@ -67,56 +102,112 @@
     "label": "Chapter 10",
     "title": "The Sky Whale Goodnight Song",
     "durationSeconds": 802,
-    "src": "audio/chapter-10.mp3"
+    "src": "audio/chapter-10.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-11",
     "label": "Chapter 11",
     "title": "The Garden of Giant Flowers",
     "durationSeconds": 746,
-    "src": "audio/chapter-11.mp3"
+    "src": "audio/chapter-11.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-12",
     "label": "Chapter 12",
     "title": "The Snowbell Village Express",
     "durationSeconds": 806,
-    "src": "audio/chapter-12.mp3"
+    "src": "audio/chapter-12.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-13",
     "label": "Chapter 13",
     "title": "The Little Boats of Button Bay",
     "durationSeconds": 813,
-    "src": "audio/chapter-13.mp3"
+    "src": "audio/chapter-13.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-14",
     "label": "Chapter 14",
     "title": "The Monster Trucks of Rolling Hills",
     "durationSeconds": 754,
-    "src": "audio/chapter-14.mp3"
+    "src": "audio/chapter-14.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-15",
     "label": "Chapter 15",
     "title": "The Library of Little Worlds",
     "durationSeconds": 817,
-    "src": "audio/chapter-15.mp3"
+    "src": "audio/chapter-15.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-16",
     "label": "Chapter 16",
     "title": "Dragon's Little Block City",
     "durationSeconds": 781,
-    "src": "audio/chapter-16.mp3"
+    "src": "audio/chapter-16.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-17",
     "label": "Chapter 17",
     "title": "The Little Lighthouse Mystery",
     "durationSeconds": 726,
-    "src": "audio/chapter-17.mp3"
+    "src": "audio/chapter-17.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-18",
@@ -165,7 +256,14 @@
     "label": "Chapter 19",
     "title": "The Rocket and the Moon’s Missing Doorbell",
     "durationSeconds": 778,
-    "src": "audio/chapter-19.mp3"
+    "src": "audio/chapter-19.mp3",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "availability": "private",
+        "kind": "storyboard"
+      }
+    ]
   },
   {
     "id": "chapter-20",
