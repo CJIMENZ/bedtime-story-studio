@@ -124,6 +124,7 @@
     "title": "The Clockwork Cloud Factory",
     "durationSeconds": 768,
     "src": "audio/chapter-18.mp3",
+    "currentFinal": "full-storyboard",
     "videos": [
       {
         "id": "illustrated-storybook",

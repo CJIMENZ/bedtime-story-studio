@@ -48,7 +48,7 @@
   #status:not(:empty){margin-top:.65rem;color:var(--muted)}
   @media(max-width:660px){.collection{grid-template-columns:1fr}.player{position:static}.hero{grid-template-columns:1fr auto}.moon{width:clamp(3.4rem,16vw,7rem)}}
 </style>
-<script defer src="player.js?v=episode-videos"></script>
+<script defer src="player.js?v=chapter-editions"></script>
 </head>
 <body>
 <main>
@@ -63,8 +63,12 @@
       <h3 id="current-title">Choose an episode</h3>
       <audio id="audio" controls preload="metadata" aria-label="Episode audio"></audio>
       <a class="download" id="download" hidden download>Download MP3</a>
+      <section id="current-final" class="episode-videos" aria-labelledby="current-final-heading" hidden>
+        <h3 id="current-final-heading">Current final</h3>
+        <a id="current-final-link"></a>
+      </section>
       <section id="episode-videos" class="episode-videos" aria-labelledby="episode-videos-heading" hidden>
-        <h3 id="episode-videos-heading"></h3>
+        <h3 id="episode-videos-heading">Versions</h3>
         <ul id="episode-video-list"></ul>
       </section>
       <p id="status" role="status"></p>

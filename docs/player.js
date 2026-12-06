@@ -7,7 +7,8 @@ const label = document.querySelector("#current-label");
 const title = document.querySelector("#current-title");
 const status = document.querySelector("#status");
 const videoSection = document.querySelector("#episode-videos");
-const videoHeading = document.querySelector("#episode-videos-heading");
+const currentFinalSection = document.querySelector("#current-final");
+const currentFinalLink = document.querySelector("#current-final-link");
 const videoList = document.querySelector("#episode-video-list");
 const releaseAssetUrl = /^https:\/\/github\.com\/CJIMENZ\/bedtime-story-studio\/releases\/download\/[A-Za-z0-9_-][A-Za-z0-9._-]*\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.mp4$/;
 const youtubeWatchUrl = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/;
@@ -49,29 +50,71 @@ function videoPlayer(edition, mp4Url) {
   return details;
 }
 
+const privateLabels = new Map([
+  ["storyboard", "Storyboard"],
+  ["cinematic", "Cinematic"],
+  ["legacy", "Legacy cut"],
+]);
+
+function videoEditions(episode) {
+  const editions = new Map();
+  for (const entry of Array.isArray(episode.videos) ? episode.videos : []) {
+    if (typeof entry?.id !== "string" || !entry.id.trim() || editions.has(entry.id)) continue;
+    if (entry.availability === "private") {
+      const label = privateLabels.get(entry.kind);
+      if (label) editions.set(entry.id, { id: entry.id, label, private: true });
+      continue;
+    }
+    if (entry.availability !== undefined && entry.availability !== "public") continue;
+    if (typeof entry.label !== "string" || !entry.label.trim()) continue;
+    const mp4Url = matchesUrl(entry.mp4Url, releaseAssetUrl) ? entry.mp4Url : null;
+    const youtubeUrl = matchesUrl(entry.youtubeUrl, youtubeWatchUrl) ? entry.youtubeUrl : null;
+    if (mp4Url || youtubeUrl) editions.set(entry.id, { id: entry.id, label: entry.label, mp4Url, youtubeUrl });
+  }
+  return editions;
+}
+
 function showVideos(episode) {
   videoList.querySelectorAll("video").forEach((video) => video.pause());
   videoList.replaceChildren();
-  if (Array.isArray(episode.videos)) {
-    for (const entry of episode.videos) {
-      if (typeof entry?.label !== "string" || !entry.label.trim()) continue;
-      const { label: edition, mp4Url, youtubeUrl } = entry;
-      const item = document.createElement("li");
-      const links = document.createElement("div");
-      links.className = "episode-video-links";
-      if (matchesUrl(mp4Url, releaseAssetUrl)) {
-        links.append(videoLink(`${edition} (MP4)`, mp4Url));
-        item.append(videoPlayer(edition, mp4Url));
+  const editions = videoEditions(episode);
+  const candidate = editions.get(episode.currentFinal);
+  const current = candidate?.youtubeUrl ? candidate : null;
+  currentFinalSection.hidden = !current;
+  currentFinalLink.removeAttribute("href");
+  currentFinalLink.textContent = "";
+  if (current) {
+    currentFinalLink.href = current.youtubeUrl;
+    currentFinalLink.textContent = `Watch ${current.label} on YouTube`;
+  }
+
+  const seenUrls = new Set(current ? [current.youtubeUrl] : []);
+  for (const entry of editions.values()) {
+    const item = document.createElement("li");
+    const links = document.createElement("div");
+    links.className = "episode-video-links";
+    if (entry.private) {
+      item.textContent = `${entry.label} · Private archive`;
+    } else {
+      if (entry.mp4Url && !seenUrls.has(entry.mp4Url)) {
+        seenUrls.add(entry.mp4Url);
+        links.append(videoLink(`${entry.label} (MP4)`, entry.mp4Url));
+        item.append(videoPlayer(entry.label, entry.mp4Url));
       }
-      if (matchesUrl(youtubeUrl, youtubeWatchUrl)) {
-        links.append(videoLink(`Watch ${edition} on YouTube`, youtubeUrl));
+      if (entry.youtubeUrl && !seenUrls.has(entry.youtubeUrl)) {
+        seenUrls.add(entry.youtubeUrl);
+        links.append(videoLink(`Watch ${entry.label} on YouTube`, entry.youtubeUrl));
+      }
+      if (entry === current) {
+        const note = document.createElement("span");
+        note.textContent = `${entry.label} · Current final`;
+        links.prepend(note);
       }
       if (!links.childElementCount) continue;
       item.prepend(links);
-      videoList.append(item);
     }
+    videoList.append(item);
   }
-  videoHeading.textContent = `${episode.label} videos`;
   videoSection.hidden = !videoList.childElementCount;
 }
 
