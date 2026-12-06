@@ -167,6 +167,13 @@
     "src": "audio/chapter-19.mp3"
   },
   {
+    "id": "chapter-20",
+    "label": "Chapter 20",
+    "title": "The Rocket and the Upside-Down Rain Garden",
+    "durationSeconds": 743,
+    "src": "audio/chapter-20.mp3"
+  },
+  {
     "id": "birthday-special",
     "label": "Birthday special",
     "title": "Spider-Man's Three Birthday Stars",
