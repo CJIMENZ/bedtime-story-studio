@@ -343,6 +343,21 @@
     ]
   },
   {
+    "id": "mateo-potty-time",
+    "label": "Potty-time special",
+    "title": "Mateo Potty Time",
+    "description": "Mateo and Dragon take a cozy pause: a gentle knitted-puppet story about listening to your body and asking Mama or Papa for help.",
+    "durationSeconds": 95,
+    "videos": [
+      {
+        "id": "knit-puppet-story",
+        "availability": "private",
+        "kind": "cinematic",
+        "driveUrl": "https://drive.google.com/file/d/1PeCTAnPOy53iDrj0JQjWfU7jFaGTlKNV/view"
+      }
+    ]
+  },
+  {
     "id": "birthday-special",
     "label": "Birthday special",
     "title": "Spider-Man's Three Birthday Stars",
