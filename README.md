@@ -2,12 +2,14 @@
 
 [Listen to the stories and read the case study](https://cjimenz.github.io/bedtime-story-studio/)
 
-The player streams the full chapters and offers a separate MP3 download for each episode.
+Each story card has its own full audio player and MP3 download. Chapters with a video edition open it inline in that same card; there is no separate player at the top of the page.
+
+The main video action prefers the selected public YouTube final, then an available storyboard or other video edition. YouTube and Drive viewers load only when requested. Drive previews retain the file's existing permissions and show “Drive access required” with a direct Drive fallback. Opening another preview or starting chapter audio stops the previous preview. All editions remain available from the card's video-editions disclosure.
 
 ## Add an episode
 
 1. Put the finished MP3 in `docs/audio/` with a stable filename.
-2. Append an object to [`docs/episodes.json`](docs/episodes.json) with a unique `id`, a `label`, a `title`, a whole-number `durationSeconds`, and a `src` such as `audio/chapter-10.mp3`. The player features the newest chapter and displays numbered chapters newest first, followed by special episodes.
+2. Append an object to [`docs/episodes.json`](docs/episodes.json) with a unique `id`, a `label`, a `title`, a whole-number `durationSeconds`, and a `src` such as `audio/chapter-10.mp3`. The gallery displays numbered chapters newest first, followed by special episodes.
 3. Commit the MP3 and catalog entry together on `main`. GitHub Pages publishes `main:/docs`.
 
 The catalog is the interface for the generation pipeline. The player loads it at runtime.
@@ -16,7 +18,7 @@ The catalog is the interface for the generation pipeline. The player loads it at
 
 Give each distinct cut a stable `id` in the episode's `videos` array in [the public catalog](docs/episodes.json). Use public-facing labels such as “Storyboard”, “Cinematic”, or “Legacy cut”. A verified public YouTube edition has a canonical `youtubeUrl` (`https://www.youtube.com/watch?v=VIDEO_ID`), the exact public `youtubeTitle`, and a UTC `youtubeVerifiedOn` date. Each watch ID appears once in the catalog.
 
-Set `currentFinal` to the ID of the edition to feature. When a verified cinematic cut takes over, change the pointer and leave the earlier storyboard in `videos`. Keep the episode ID and audio metadata. An episode without a selected public YouTube edition has no Current final link.
+Set `currentFinal` to the ID of the public YouTube edition to feature. When a verified cinematic cut takes over, change the pointer and leave the earlier storyboard in `videos`. Keep the episode ID and audio metadata. An episode without a selected public YouTube edition has no Current final label; a private Drive preview is never labeled as the public final.
 
 For an approved Drive cut, add a canonical `driveUrl` in the form `https://drive.google.com/file/d/FILE_ID/view` only after verifying its restrictive permissions. For Drive-only cuts, use a generic stable ID with `availability: "private"` and a neutral `kind`. The player generates the label and opens Drive under the file’s existing permissions. Keep checksums, permission details and internal titles in the private release record.
 

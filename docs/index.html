@@ -4,59 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#121416">
-  <meta name="description" content="Bedtime Story Studio, an ongoing adventure by Christian Jimenez-Escorcia. Listen to the full chapters and explore the storybook videos.">
+  <meta name="description" content="Bedtime Story Studio, an ongoing adventure by Christian Jimenez-Escorcia. Watch storyboards and listen to full chapters, right inside each story card.">
   <title>Bedtime Story Studio</title>
-  <link rel="stylesheet" href="styles.css?v=story-gallery-1">
-  <script defer src="player.js?v=story-gallery-1"></script>
+  <link rel="stylesheet" href="styles.css?v=inline-stories-1">
+  <script defer src="player.js?v=inline-stories-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#stories">Skip to the stories</a>
   <main class="shell">
-    <section class="lead" aria-labelledby="series-title">
-      <header class="series">
+    <header class="lead">
+      <div class="series">
         <p class="eyebrow">Little adventures. Lovely goodnights.</p>
-        <h1 id="series-title">Bedtime Story Studio<span aria-hidden="true">.</span></h1>
-        <p class="intro">An ongoing adventure I made for my kids, with a new world to explore at bedtime.</p>
+        <h1>Bedtime Story Studio<span aria-hidden="true">.</span></h1>
+      </div>
+      <div class="series-intro">
+        <p class="intro">An ongoing adventure I made for my kids. Watch a storyboard or listen to a full chapter, right here.</p>
         <p class="byline">By Christian Jimenez-Escorcia</p>
-        <a class="browse-link" href="#stories">Explore the stories <span aria-hidden="true">↓</span></a>
-      </header>
-      <section id="listen" class="player-card" aria-labelledby="current-title" tabindex="-1">
-        <div id="featured-cover" class="poster cover" data-scene="0">
-          <span class="cover-stars" aria-hidden="true"></span>
-          <span class="cover-moon" aria-hidden="true"></span>
-          <span class="cover-hills" aria-hidden="true"></span>
-          <span class="cover-caption" aria-hidden="true">A little world of wonder</span>
-          <span id="featured-number" class="cover-number" aria-hidden="true"></span>
-          <button id="featured-play" class="play play-button" type="button" aria-label="Play the selected story" disabled></button>
-          <span id="featured-duration" class="duration"></span>
-        </div>
-        <div class="player-copy">
-          <p class="eyebrow" id="current-label">The latest adventure</p>
-          <h2 id="current-title">Choose a story</h2>
-          <audio id="audio" controls preload="metadata" aria-label="Episode audio"></audio>
-          <a class="download" id="download" hidden download>Download MP3 <span aria-hidden="true">↓</span></a>
-          <section id="current-final" class="episode-videos" aria-labelledby="current-final-heading" hidden>
-            <h3 id="current-final-heading">Watch the story</h3>
-            <a id="current-final-link"></a>
-          </section>
-          <details id="episode-videos" class="episode-videos" hidden>
-            <summary>Video editions</summary>
-            <ul id="episode-video-list"></ul>
-          </details>
-          <p id="status" role="status"></p>
-        </div>
-      </section>
-    </section>
+        <a class="browse-link" href="#stories">Find tonight’s adventure <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
     <section id="stories" class="stories" aria-labelledby="episodes-heading">
       <div class="section-heading">
         <div>
           <p class="eyebrow">The collection</p>
-          <h2 id="episodes-heading">Find tonight’s adventure.</h2>
+          <h2 id="episodes-heading">Pick a story. Settle in.</h2>
         </div>
         <p id="collection-count" class="collection-count">Newest chapters first</p>
       </div>
+      <p id="status" class="empty-state" role="status"></p>
       <ol id="episodes" class="library"></ol>
-      <noscript><p class="empty-state">Enable JavaScript to browse the stories and use the audio player. You can also <a href="https://github.com/CJIMENZ/bedtime-story-studio/tree/main/docs/audio">find the MP3 recordings on GitHub</a>.</p></noscript>
+      <noscript><p class="empty-state">Enable JavaScript to browse the stories and use the players. You can also <a href="https://github.com/CJIMENZ/bedtime-story-studio/tree/main/docs/audio">find the MP3 recordings on GitHub</a>.</p></noscript>
     </section>
     <section class="about" aria-labelledby="case-heading">
       <div>
@@ -65,7 +42,7 @@
       </div>
       <div class="about-copy">
         <p>A continuing series of familiar places, friendly characters, and small adventures to end the day together.</p>
-        <p>I write each story in parts and bring it to life with ElevenLabs narration, then join the parts into a full chapter. Some adventures have a storybook video to watch, too.</p>
+        <p>I write each story in parts and bring it to life with ElevenLabs narration, then join the parts into a full chapter. Some adventures have a storyboard video to watch, too.</p>
       </div>
     </section>
     <footer class="footer">
