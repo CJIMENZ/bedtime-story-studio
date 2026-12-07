@@ -18,6 +18,8 @@ The catalog is the interface for the generation pipeline. The player loads it at
 
 Give each distinct cut a stable `id` in the episode's `videos` array in [the public catalog](docs/episodes.json). Use public-facing labels such as “Storyboard”, “Cinematic”, or “Legacy cut”. A verified public YouTube edition has a canonical `youtubeUrl` (`https://www.youtube.com/watch?v=VIDEO_ID`), the exact public `youtubeTitle`, and a UTC `youtubeVerifiedOn` date. Each watch ID appears once in the catalog.
 
+Storyboard titles retain the verified public chapter-and-story prefix and either the “Full Storyboard” edition suffix or the “Mateo’s Bedtime Stories” series suffix. Record the actual published title; keep the edition ID and card label independent of that suffix.
+
 Set `currentFinal` to the ID of the public YouTube edition to feature. When a verified cinematic cut takes over, change the pointer and leave the earlier storyboard in `videos`. Keep the episode ID and audio metadata. An episode without a selected public YouTube edition has no Current final label; a private Drive preview is never labeled as the public final.
 
 For an approved Drive cut, add a canonical `driveUrl` in the form `https://drive.google.com/file/d/FILE_ID/view` only after verifying its restrictive permissions. For Drive-only cuts, use a generic stable ID with `availability: "private"` and a neutral `kind`. The player generates the label and opens Drive under the file’s existing permissions. Keep checksums, permission details and internal titles in the private release record.

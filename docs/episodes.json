@@ -311,14 +311,36 @@
     "label": "Chapter 20",
     "title": "The Rocket and the Upside-Down Rain Garden",
     "durationSeconds": 743,
-    "src": "audio/chapter-20.mp3"
+    "src": "audio/chapter-20.mp3",
+    "currentFinal": "full-storyboard",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "label": "134-panel storyboard",
+        "kind": "storyboard",
+        "youtubeUrl": "https://www.youtube.com/watch?v=R1zfKum-fBo",
+        "youtubeTitle": "Chapter 20: The Rocket and the Upside-Down Rain Garden | Mateo’s Bedtime Stories",
+        "youtubeVerifiedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "chapter-21",
     "label": "Chapter 21",
     "title": "The Rocket and the Planet of Quiet Bells",
     "durationSeconds": 800,
-    "src": "audio/chapter-21.mp3"
+    "src": "audio/chapter-21.mp3",
+    "currentFinal": "full-storyboard",
+    "videos": [
+      {
+        "id": "full-storyboard",
+        "label": "134-panel storyboard",
+        "kind": "storyboard",
+        "youtubeUrl": "https://www.youtube.com/watch?v=_xnf5s7KNws",
+        "youtubeTitle": "Chapter 21: The Rocket and the Planet of Quiet Bells | Full Storyboard",
+        "youtubeVerifiedOn": "2026-12-07"
+      }
+    ]
   },
   {
     "id": "birthday-special",
