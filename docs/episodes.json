@@ -310,6 +310,13 @@
     "src": "audio/chapter-20.mp3"
   },
   {
+    "id": "chapter-21",
+    "label": "Chapter 21",
+    "title": "The Rocket and the Planet of Quiet Bells",
+    "durationSeconds": 800,
+    "src": "audio/chapter-21.mp3"
+  },
+  {
     "id": "birthday-special",
     "label": "Birthday special",
     "title": "Spider-Man's Three Birthday Stars",
