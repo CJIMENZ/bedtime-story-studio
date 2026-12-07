@@ -10,9 +10,52 @@ const videoSection = document.querySelector("#episode-videos");
 const currentFinalSection = document.querySelector("#current-final");
 const currentFinalLink = document.querySelector("#current-final-link");
 const videoList = document.querySelector("#episode-video-list");
+const featuredPlay = document.querySelector("#featured-play");
+const featuredCover = document.querySelector("#featured-cover");
+const featuredNumber = document.querySelector("#featured-number");
+const featuredDuration = document.querySelector("#featured-duration");
+const collectionCount = document.querySelector("#collection-count");
 const releaseAssetUrl = /^https:\/\/github\.com\/CJIMENZ\/bedtime-story-studio\/releases\/download\/[A-Za-z0-9_-][A-Za-z0-9._-]*\/[A-Za-z0-9_-][A-Za-z0-9._-]*\.mp4$/;
 const driveFileUrl = /^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]{20,}\/view$/;
 const youtubeWatchUrl = /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/;
+
+function chapterNumber({ id }) {
+  return Number(/^chapter-(\d+)$/.exec(id)?.[1] ?? 0);
+}
+
+function runtime(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+function updatePlayButton() {
+  const playing = !audio.paused && !audio.ended;
+  featuredPlay.setAttribute("data-playing", String(playing));
+  featuredPlay.setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${title.textContent}`);
+}
+
+function playSelected() {
+  const source = audio.src;
+  status.textContent = "";
+  audio.play().catch((error) => {
+    if (error.name !== "AbortError" && audio.src === source) {
+      status.textContent = "Playback couldn’t start. Try Play again or download the MP3.";
+    }
+  });
+}
+
+featuredPlay.addEventListener("click", () => {
+  if (audio.paused || audio.ended) playSelected();
+  else audio.pause();
+});
+for (const event of ["play", "pause", "ended", "emptied"]) {
+  audio.addEventListener(event, updatePlayButton);
+}
+audio.addEventListener("play", () => {
+  videoList.querySelectorAll("video").forEach((video) => video.pause());
+});
+videoSection.addEventListener("toggle", () => {
+  if (!videoSection.open) videoList.querySelectorAll("video").forEach((video) => video.pause());
+});
 
 function matchesUrl(value, pattern) {
   return typeof value === "string" && pattern.exec(value)?.[0] === value;
@@ -44,6 +87,7 @@ function videoPlayer(edition, mp4Url) {
     }
   });
   video.addEventListener("play", () => {
+    audio.pause();
     videoList.querySelectorAll("video").forEach((other) => {
       if (other !== video) other.pause();
     });
@@ -94,6 +138,7 @@ function videoEditions(episode) {
 
 function showVideos(episode) {
   videoList.querySelectorAll("video").forEach((video) => video.pause());
+  videoSection.open = false;
   videoList.replaceChildren();
   const editions = videoEditions(episode);
   const candidate = editions.get(episode.currentFinal);
@@ -148,6 +193,10 @@ function showEpisode(episode, button, play) {
   button.setAttribute("aria-current", "true");
   label.textContent = episode.label;
   title.textContent = episode.title;
+  featuredCover.setAttribute("data-scene", String(chapterNumber(episode) % 5));
+  featuredNumber.textContent = chapterNumber(episode) ? String(chapterNumber(episode)).padStart(2, "0") : "★";
+  featuredDuration.textContent = runtime(episode.durationSeconds);
+  featuredPlay.disabled = false;
   audio.setAttribute("aria-label", episode.title);
   status.textContent = "";
   const source = new URL(episode.src, document.baseURI).href;
@@ -156,13 +205,8 @@ function showEpisode(episode, button, play) {
   download.download = episode.id + ".mp3";
   download.hidden = false;
   showVideos(episode);
-  if (play) {
-    audio.play().catch((error) => {
-      if (error.name !== "AbortError" && audio.src === source) {
-        status.textContent = "Playback couldn’t start. Try Play again or download the MP3.";
-      }
-    });
-  }
+  updatePlayButton();
+  if (play) playSelected();
 }
 
 audio.addEventListener("error", () => {
@@ -174,24 +218,77 @@ async function loadEpisodes() {
   if (!response.ok) throw new Error("Catalog request failed");
   const episodes = await response.json();
   // Newest numbered chapter first; keep specials after the regular series.
-  const chapterNumber = ({ id }) => Number(/^chapter-(\d+)$/.exec(id)?.[1] ?? 0);
   episodes.sort((a, b) => chapterNumber(b) - chapterNumber(a));
+  collectionCount.textContent = `${episodes.length} ${episodes.length === 1 ? "story" : "stories"} · Newest first`;
+  if (!episodes.length) {
+    status.textContent = "The first story is on its way. Check back soon.";
+    return;
+  }
   episodes.forEach((episode, index) => {
     const item = document.createElement("li");
+    item.className = "story-card";
     const button = document.createElement("button");
     button.className = "episode";
     button.type = "button";
-    const kind = document.createElement("small");
-    kind.textContent = episode.label;
-    const name = document.createElement("strong");
-    name.textContent = episode.title;
+    button.setAttribute("aria-label", `Listen to ${episode.label}: ${episode.title}, ${Math.floor(episode.durationSeconds / 60)} minutes ${episode.durationSeconds % 60} seconds`);
+    const poster = document.createElement("span");
+    poster.className = "poster cover";
+    poster.setAttribute("data-scene", String(chapterNumber(episode) % 5));
+    poster.setAttribute("aria-hidden", "true");
+    for (const decoration of ["stars", "moon", "hills"]) {
+      const layer = document.createElement("span");
+      layer.className = `cover-${decoration}`;
+      poster.append(layer);
+    }
+    const number = document.createElement("span");
+    number.className = "cover-number";
+    number.textContent = chapterNumber(episode) ? String(chapterNumber(episode)).padStart(2, "0") : "★";
+    poster.append(number);
+    const currentVideo = videoEditions(episode).get(episode.currentFinal);
+    if (currentVideo?.youtubeUrl) {
+      const image = document.createElement("img");
+      const watchId = new URL(currentVideo.youtubeUrl).searchParams.get("v");
+      image.src = `https://i.ytimg.com/vi/${watchId}/hqdefault.jpg`;
+      image.alt = "";
+      image.width = 480;
+      image.height = 360;
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
+      // The chapter cover remains usable if a remote thumbnail is unavailable.
+      image.addEventListener("error", () => image.remove());
+      poster.append(image);
+    }
+    const play = document.createElement("span");
+    play.className = "play";
     const duration = document.createElement("span");
     duration.className = "duration";
-    duration.textContent = Math.floor(episode.durationSeconds / 60) + ":" +
-      String(episode.durationSeconds % 60).padStart(2, "0");
-    button.append(kind, name, duration);
-    button.addEventListener("click", () => showEpisode(episode, button, true));
+    duration.textContent = runtime(episode.durationSeconds);
+    poster.append(play, duration);
+    const copy = document.createElement("span");
+    copy.className = "story-copy";
+    const kind = document.createElement("small");
+    kind.className = "story-label";
+    kind.textContent = episode.label;
+    const name = document.createElement("strong");
+    name.className = "story-title";
+    name.textContent = episode.title;
+    const action = document.createElement("span");
+    action.className = "story-action";
+    action.textContent = "Listen to the story";
+    copy.append(kind, name, action);
+    button.append(poster, copy);
+    button.addEventListener("click", () => {
+      showEpisode(episode, button, true);
+      // Keep the controls in reach after selecting a story further down the page.
+      document.querySelector("#listen").scrollIntoView({ block: "start" });
+      featuredPlay.focus({ preventScroll: true });
+    });
     item.append(button);
+    if (currentVideo?.youtubeUrl) {
+      const watch = videoLink(`Watch ${currentVideo.label} on YouTube ↗`, currentVideo.youtubeUrl);
+      watch.className = "story-watch";
+      item.append(watch);
+    }
     episodeList.append(item);
     if (index === 0) showEpisode(episode, button, false);
   });
