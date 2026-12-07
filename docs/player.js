@@ -92,6 +92,7 @@ function stopOtherMedia(except) {
 function createStoryCard(episode) {
   const editions = videoEditions(episode);
   const primary = primaryEdition(episode, editions);
+  const hasAudio = typeof episode.src === "string" && episode.src.trim().length > 0;
   const currentFinal = editions.get(episode.currentFinal)?.youtubeUrl ? episode.currentFinal : null;
   const card = element("li", "story-card");
   card.id = episode.id;
@@ -137,7 +138,7 @@ function createStoryCard(episode) {
 
   const copy = element("div", "story-copy");
   const metadata = element("p", "story-label", episode.label);
-  metadata.append(element("span", "audio-runtime", `${runtime(episode.durationSeconds)} audio`));
+  metadata.append(element("span", "audio-runtime", `${runtime(episode.durationSeconds)} ${hasAudio ? "audio" : "video"}`));
   const heading = element("h3", "story-title", episode.title);
   heading.id = `${episode.id}-title`;
   const sourceActions = element("div", "source-actions");
@@ -149,19 +150,21 @@ function createStoryCard(episode) {
   cardStatus.id = `${episode.id}-status`;
   cardStatus.setAttribute("role", "status");
 
-  const audio = element("audio", "story-audio");
-  audio.controls = true;
-  audio.preload = "none";
-  audio.src = new URL(episode.src, document.baseURI).href;
-  audio.setAttribute("aria-label", `Listen to ${episode.label}: ${episode.title}`);
-  audio.setAttribute("aria-describedby", cardStatus.id);
-  nativePlayers.add(audio);
-  const audioActions = element("div", "audio-actions");
-  const download = videoLink("Download MP3 ↓", audio.src);
-  download.className = "download";
-  download.download = episode.id + ".mp3";
-  download.setAttribute("aria-label", `Download ${episode.label} MP3`);
-  audioActions.append(element("span", "audio-heading", "Listen"), download);
+  const audio = hasAudio ? element("audio", "story-audio") : null;
+  const audioActions = hasAudio ? element("div", "audio-actions") : null;
+  if (audio) {
+    audio.controls = true;
+    audio.preload = "none";
+    audio.src = new URL(episode.src, document.baseURI).href;
+    audio.setAttribute("aria-label", `Listen to ${episode.label}: ${episode.title}`);
+    audio.setAttribute("aria-describedby", cardStatus.id);
+    nativePlayers.add(audio);
+    const download = videoLink("Download MP3 ↓", audio.src);
+    download.className = "download";
+    download.download = episode.id + ".mp3";
+    download.setAttribute("aria-label", `Download ${episode.label} MP3`);
+    audioActions.append(element("span", "audio-heading", "Listen"), download);
+  }
 
   function showSource(edition) {
     sourceActions.replaceChildren();
@@ -238,6 +241,7 @@ function createStoryCard(episode) {
   }
 
   function playAudio() {
+    if (!audio) return;
     cardStatus.textContent = "";
     stopOtherMedia(audio);
     audio.play().catch(error => {
@@ -246,11 +250,11 @@ function createStoryCard(episode) {
   }
   launch.addEventListener("click", () => {
     if (primary) openPreview(primary);
-    else if (audio.paused || audio.ended) playAudio();
-    else audio.pause();
+    else if (audio?.paused || audio?.ended) playAudio();
+    else audio?.pause();
   });
   closeButton.addEventListener("click", () => closePreview(true));
-  audio.addEventListener("play", () => {
+  audio?.addEventListener("play", () => {
     stopOtherMedia(audio);
     card.setAttribute("data-audio-playing", "true");
     if (!primary) {
@@ -260,7 +264,7 @@ function createStoryCard(episode) {
     }
   });
   for (const event of ["pause", "ended"]) {
-    audio.addEventListener(event, () => {
+    audio?.addEventListener(event, () => {
       card.removeAttribute("data-audio-playing");
       if (!primary) {
         play.removeAttribute("data-playing");
@@ -269,12 +273,18 @@ function createStoryCard(episode) {
       }
     });
   }
-  audio.addEventListener("error", () => {
+  audio?.addEventListener("error", () => {
     cardStatus.textContent = "This recording couldn’t load. Try downloading the MP3.";
   });
 
   showSource(primary);
-  copy.append(metadata, heading, sourceActions, closeButton, audioActions, audio, cardStatus);
+  copy.append(metadata, heading);
+  if (typeof episode.description === "string" && episode.description.trim()) {
+    copy.append(element("p", "story-description", episode.description));
+  }
+  copy.append(sourceActions, closeButton);
+  if (audio) copy.append(audioActions, audio);
+  copy.append(cardStatus);
   if (editions.size) {
     const versions = element("details", "episode-videos");
     const summary = element("summary", "", editions.size === 1 ? "Video edition & link" : `Video editions (${editions.size})`);
@@ -319,10 +329,15 @@ function createStoryCard(episode) {
 async function loadEpisodes() {
   const response = await fetch("episodes.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("Catalog request failed");
-  const episodes = await response.json();
+  const catalog = await response.json();
+  const specialOnly = episodeList.getAttribute("data-collection") === "special";
+  const episodes = catalog.filter(episode => !specialOnly || chapterNumber(episode) === 0);
   episodes.sort((a, b) => chapterNumber(b) - chapterNumber(a));
   const storyboardCount = episodes.filter(episode => [...videoEditions(episode).values()].some(isStoryboard)).length;
-  collectionCount.textContent = `${episodes.length} stories · ${storyboardCount} storyboards`;
+  const videoCount = episodes.filter(episode => videoEditions(episode).size > 0).length;
+  collectionCount.textContent = specialOnly ?
+    `${episodes.length} special ${episodes.length === 1 ? "story" : "stories"} · ${videoCount} ${videoCount === 1 ? "video" : "videos"}` :
+    `${episodes.length} stories · ${storyboardCount} storyboards`;
   if (!episodes.length) {
     status.textContent = "The first story is on its way. Check back soon.";
     return;
@@ -333,3 +348,4 @@ async function loadEpisodes() {
 loadEpisodes().catch(() => {
   status.textContent = "The stories couldn’t load. Refresh this page to try again.";
 });
+

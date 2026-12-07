@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121416">
+  <meta name="description" content="Special stories from Bedtime Story Studio: cozy adventures for little milestones, birthdays, and family moments.">
+  <title>Special Stories · Bedtime Story Studio</title>
+  <link rel="stylesheet" href="styles.css?v=special-stories-1">
+  <script defer src="player.js?v=special-stories-1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#stories">Skip to the special stories</a>
+  <main class="shell">
+    <header class="lead">
+      <div class="series">
+        <p class="eyebrow">Bedtime Story Studio</p>
+        <h1>Special stories<span aria-hidden="true">.</span></h1>
+      </div>
+      <div class="series-intro">
+        <p class="intro">Cozy adventures for little milestones, birthdays, and moments we share as a family.</p>
+        <p class="byline">By Christian Jimenez-Escorcia</p>
+        <a class="browse-link" href="#stories">Find a special story <span aria-hidden="true">↓</span></a>
+      </div>
+    </header>
+    <nav class="collection-nav" aria-label="Story collections">
+      <a href="./">All stories</a>
+      <a href="special-stories.html" aria-current="page">Special stories</a>
+    </nav>
+    <section id="stories" class="stories" aria-labelledby="episodes-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The special collection</p>
+          <h2 id="episodes-heading">A little story, just for you.</h2>
+        </div>
+        <p id="collection-count" class="collection-count">Family favorites</p>
+      </div>
+      <p id="status" class="empty-state" role="status"></p>
+      <ol id="episodes" class="library" data-collection="special"></ol>
+      <noscript>
+        <p class="empty-state">Enable JavaScript to browse the stories and use the players. You can also <a href="https://drive.google.com/file/d/1PeCTAnPOy53iDrj0JQjWfU7jFaGTlKNV/view">watch Mateo Potty Time in Drive</a> with your existing access, or <a href="audio/birthday-special.mp3">listen to the birthday special</a>.</p>
+      </noscript>
+    </section>
+    <footer class="footer">
+      <a href="./">All bedtime stories <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/CJIMENZ/bedtime-story-studio">About this project <span aria-hidden="true">↗</span></a>
+      <a href="https://cjimenz.github.io/ai-future/">AI Future <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -31,6 +31,10 @@ h1 span { color: var(--accent); }
 .intro { max-width: 33ch; font-size: clamp(1.12rem, 2vw, 1.34rem); }
 .byline { margin-top: .85rem; color: var(--muted); font-size: .94rem; }
 .browse-link { display: inline-flex; gap: .7rem; align-items: center; min-height: 44px; margin-top: 1.2rem; color: var(--accent); text-underline-offset: .2em; font-size: .94rem; }
+.collection-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 2rem; }
+.collection-nav a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--muted); text-underline-offset: .25em; }
+.collection-nav a[aria-current="page"] { color: var(--accent); font-weight: 650; }
+.collection-nav + .stories { margin-top: 1rem; }
 .stories { margin-top: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--line); padding-top: clamp(1.5rem, 3vw, 2rem); }
 .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.5rem; }
 .section-heading h2, .about h2 { margin-top: .4rem; font: 400 clamp(1.9rem, 3.2vw, 2.65rem)/1.15 Georgia, serif; letter-spacing: -.035em; }
@@ -67,6 +71,7 @@ h1 span { color: var(--accent); }
 .story-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem; color: var(--muted); font-size: .75rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
 .audio-runtime { font-weight: 400; letter-spacing: .02em; text-transform: none; font-variant-numeric: tabular-nums; }
 .story-title { margin-top: .55rem; font-size: clamp(1.15rem, 2.1vw, 1.65rem); font-weight: 650; line-height: 1.22; text-wrap: pretty; }
+.story-description { margin-top: .7rem; color: var(--muted); font-size: .94rem; }
 .source-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: .6rem; }
 .source-actions:empty { display: none; }
 .source-actions a, .episode-video-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: .88rem; text-underline-offset: .2em; }
@@ -108,3 +113,4 @@ h1 span { color: var(--accent); }
   .section-heading { align-items: start; gap: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+

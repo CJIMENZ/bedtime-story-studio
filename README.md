@@ -2,7 +2,9 @@
 
 [Listen to the stories and read the case study](https://cjimenz.github.io/bedtime-story-studio/)
 
-Each story card has its own full audio player and MP3 download. Chapters with a video edition open it inline in that same card; there is no separate player at the top of the page.
+Stories with audio have their own full audio player and MP3 download. Stories with a video edition open it inline in that same card; there is no separate player at the top of the page.
+
+[Special stories](https://cjimenz.github.io/bedtime-story-studio/special-stories.html) brings together the birthday special and Mateo's potty-time film. This page shows the non-chapter entries from the same catalog, so existing story links stay available in the main collection. Video-only stories show a video runtime and omit the audio player and MP3 download.
 
 The main video action prefers the selected public YouTube final, then an available storyboard or other video edition. YouTube and Drive viewers load only when requested. Drive previews retain the file's existing permissions and show “Drive access required” with a direct Drive fallback. Opening another preview or starting chapter audio stops the previous preview. All editions remain available from the card's video-editions disclosure.
 
@@ -13,6 +15,8 @@ The main video action prefers the selected public YouTube final, then an availab
 3. Commit the MP3 and catalog entry together on `main`. GitHub Pages publishes `main:/docs`.
 
 The catalog is the interface for the generation pipeline. The player loads it at runtime.
+
+For a special story, use a stable non-chapter ID such as `mateo-potty-time`. A video-only entry omits `src` and includes a verified edition in `videos`; `durationSeconds` then describes the video. An optional `description` adds a short introduction beneath the title. New special stories appear on both the main collection and the Special Stories page.
 
 ## List video editions and rotate the current final
 
@@ -31,3 +35,4 @@ For an approved Drive cut, add a canonical `driveUrl` in the form `https://drive
 3. **Pages.** Run `node --test tests/*.test.cjs` before review. After deployment, select the chapter on [Pages](https://cjimenz.github.io/bedtime-story-studio/), open its watch link, and check the audio player and MP3 download. Record the deployed commit and checked page.
 
 Catalog edits are manual and do not upload or publish media. Keep drafts, guessed links, unapproved Drive URLs, and internal records out of the repository. Chapter 18's two existing MP4 editions remain playable and the full storyboard's original release receipt stays in the catalog. Future storyboards use YouTube links.
+
