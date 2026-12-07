@@ -52,7 +52,9 @@ function checkCatalog(episodes) {
       assert.ok(video.youtubeTitle?.startsWith(titlePrefix) &&
         video.youtubeTitle.slice(titlePrefix.length).trim(), `YouTube title must start with ${titlePrefix}`);
       if (video.id === "full-storyboard") {
-        assert.equal(video.youtubeTitle, titlePrefix + "Full Storyboard");
+        const verifiedSuffixes = ["Full Storyboard", "Mateo’s Bedtime Stories"];
+        assert.ok(verifiedSuffixes.some(suffix => video.youtubeTitle === titlePrefix + suffix),
+          "storyboard title must match a verified edition or series convention");
       }
       assert.match(video.youtubeVerifiedOn, /^\d{4}-\d{2}-\d{2}$/);
       assert.equal(new Date(video.youtubeVerifiedOn).toISOString().slice(0, 10), video.youtubeVerifiedOn);
@@ -84,6 +86,8 @@ test("future chapter mapping rejects duplicate IDs, private URLs, MP4s and title
   };
   const withVideo = (changes = {}) => [...catalog, { ...episode, videos: [{ ...storyboard, ...changes }] }];
   assert.doesNotThrow(() => checkCatalog(withVideo()));
+  assert.doesNotThrow(() => checkCatalog(withVideo({ youtubeTitle: "Chapter 99: Synthetic Story | Mateo’s Bedtime Stories" })));
+  assert.throws(() => checkCatalog(withVideo({ youtubeTitle: "Chapter 99: Synthetic Story | Full Storyboard draft" })), /verified edition or series convention/);
   assert.throws(() => checkCatalog(withVideo({ youtubeUrl: "https://www.youtube.com/watch?v=ar7j20IxAno" })), /duplicate YouTube/);
   for (const youtubeUrl of ["https://drive.google.com/file/d/private", "https://www.youtube.com/watch?v=fixture0001&autoplay=1"]) {
     assert.throws(() => checkCatalog(withVideo({ youtubeUrl })), /canonical YouTube/);
