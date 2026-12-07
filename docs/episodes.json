@@ -293,11 +293,15 @@
     "title": "The Rocket and the Moon’s Missing Doorbell",
     "durationSeconds": 778,
     "src": "audio/chapter-19.mp3",
+    "currentFinal": "full-storyboard",
     "videos": [
       {
         "id": "full-storyboard",
-        "availability": "private",
+        "label": "134-panel storyboard",
         "kind": "storyboard",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Th77kNXSPVA",
+        "youtubeTitle": "Chapter 19: The Rocket and the Moon’s Missing Doorbell | Full Storyboard",
+        "youtubeVerifiedOn": "2026-12-06",
         "driveUrl": "https://drive.google.com/file/d/1c4cie8Fby33OxJCuuuIQJiBkT8sZUDDH/view"
       }
     ]

@@ -122,6 +122,16 @@ const chapter = { id: "chapter-99", label: "Chapter 99", title: "Fixture", durat
 const storyboard = { id: "full-storyboard", label: "Storyboard", youtubeUrl: "https://www.youtube.com/watch?v=fixture0001" };
 const cinematic = { id: "cinematic", label: "Cinematic", youtubeUrl: "https://www.youtube.com/watch?v=fixture0002" };
 const catalog = require("../docs/episodes.json");
+// Keep private-player fixtures private when real chapters gain public editions.
+function privateEpisode(id) {
+  const episode = catalog.find(episode => episode.id === id);
+  const edition = episode.videos.find(video => video.driveUrl);
+  return {
+    ...episode,
+    currentFinal: undefined,
+    videos: [{ id: "full-storyboard", availability: "private", kind: "storyboard", driveUrl: edition.driveUrl }],
+  };
+}
 const currentSource = card => card.querySelector(".source-actions").querySelector("a");
 const editionRows = card => card.querySelectorAll(".edition");
 const audioOf = card => card.querySelector("audio");
@@ -190,7 +200,7 @@ test("rotating Current final preserves every distinct edition and the exact same
 test("private Drive previews use neutral labels, preserve canonical fallback links, and have unique access-note IDs", () => {
   const ui = player();
   for (const id of ["chapter-11", "chapter-19"]) {
-    const original = catalog.find(episode => episode.id === id);
+    const original = privateEpisode(id);
     const [cut] = original.videos;
     // Renderer must ignore accidental private titles/public-video fields as well.
     const privateCut = { ...cut, label: "PRIVATE INTERNAL TITLE", youtubeUrl: storyboard.youtubeUrl };
@@ -235,7 +245,7 @@ test("malformed media is rejected while old catalogs and missing current pointer
     assert.equal(card.querySelectorAll(".episode-videos").length, 0);
     assert.equal(card.querySelectorAll("iframe").length, 0);
   }
-  const privateCut = catalog.find(episode => episode.id === "chapter-19").videos[0];
+  const privateCut = privateEpisode("chapter-19").videos[0];
   for (const driveUrl of [privateCut.driveUrl + "?usp=sharing", privateCut.driveUrl + "\n", privateCut.driveUrl.replace("drive.google.com", "drive.google.com.evil.test")]) {
     assert.equal(ui.editions({ videos: [{ ...privateCut, driveUrl }] }).size, 0);
     assert.equal(ui.embed({ driveUrl }), null);
@@ -248,7 +258,7 @@ test("malformed media is rejected while old catalogs and missing current pointer
 test("starting another card stops previous audio or iframe playback without moving its controls", async () => {
   const ui = player();
   const videoCard = ui.card({ ...chapter, videos: [storyboard] });
-  const driveCard = ui.card(catalog.find(episode => episode.id === "chapter-19"));
+  const driveCard = ui.card(privateEpisode("chapter-19"));
   const firstAudioCard = ui.card(catalog.find(episode => episode.id === "chapter-09"));
   const secondAudioCard = ui.card(catalog.find(episode => episode.id === "chapter-20"));
   launchOf(videoCard).click();
