@@ -332,3 +332,32 @@ test("Chapter 18 keeps all five editions and creates legacy MP4 players only on 
     assert.doesNotMatch(readFileSync(require.resolve("../docs/" + file), "utf8"), /docs\.google\.com/);
   }
 });
+
+test("Twin World can lead a private chapter without displacing a selected public release or the MP3", () => {
+  const ui = player();
+  const original = privateEpisode("chapter-11");
+  const twin = {
+    id: "twin-world", kind: "cinematic", availability: "private",
+    driveUrl: "https://drive.google.com/file/d/syntheticPrivateFile123/view",
+  };
+  const episode = { ...original, videos: [...original.videos, twin], videoDurations: { "twin-world": 307 } };
+  const card = ui.card(episode);
+  expectAudio(card, original);
+  assert.equal(ui.primary(episode).label, "Twin World");
+  assert.equal(launchOf(card).querySelector(".cover-action").textContent, "Watch Twin World · 5:07");
+  assert.equal(editionRows(card).length, 2);
+  assert.doesNotMatch(card.textContent, /Current final/);
+  assert.equal(currentSource(card).href, twin.driveUrl);
+  assert.equal(card.querySelector("iframe"), null);
+  launchOf(card).click();
+  assert.equal(card.querySelector("iframe").src, twin.driveUrl.replace(/\/view$/, "/preview"));
+  editionRows(card)[0].querySelector(".edition-play").click();
+  assert.equal(currentSource(card).href, original.videos[0].driveUrl);
+  assert.equal(card.querySelectorAll("iframe").length, 1);
+  card.querySelector(".close-preview").click();
+  assert.equal(currentSource(card).href, twin.driveUrl);
+  const published = { ...episode, videos: [twin, storyboard] };
+  assert.equal(ui.primary(published).id, storyboard.id);
+  assert.equal(ui.primary({ ...published, currentFinal: storyboard.id }).id, storyboard.id);
+  assert.equal(ui.primary({ ...episode, videos: [{ ...twin, driveUrl: "not-a-url" }, ...original.videos] }).id, "full-storyboard");
+});

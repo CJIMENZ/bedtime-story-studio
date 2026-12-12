@@ -45,7 +45,8 @@ function videoEditions(episode) {
     if (typeof entry?.id !== "string" || !entry.id.trim() || editions.has(entry.id)) continue;
     const driveUrl = matchesUrl(entry.driveUrl, driveFileUrl) ? entry.driveUrl : null;
     if (entry.availability === "private") {
-      const label = privateLabels.get(entry.kind);
+      const label = entry.id === "twin-world" && entry.kind === "cinematic" ?
+        "Twin World" : privateLabels.get(entry.kind);
       if (label && driveUrl) editions.set(entry.id, { id: entry.id, label, kind: entry.kind, private: true, driveUrl });
       continue;
     }
@@ -66,6 +67,8 @@ function primaryEdition(episode, editions = videoEditions(episode)) {
   const current = editions.get(episode.currentFinal);
   if (current?.youtubeUrl) return current;
   const values = [...editions.values()];
+  const twin = editions.get("twin-world");
+  if (twin && (!twin.private || values.every(entry => entry.private))) return twin;
   return values.find(isStoryboard) || values.find(entry => entry.youtubeUrl) ||
     values.find(entry => entry.mp4Url) || values[0] || null;
 }
@@ -92,6 +95,10 @@ function stopOtherMedia(except) {
 function createStoryCard(episode) {
   const editions = videoEditions(episode);
   const primary = primaryEdition(episode, editions);
+  function editionTime(edition) {
+    const seconds = episode.videoDurations?.[edition.id];
+    return Number.isSafeInteger(seconds) && seconds > 0 ? " · " + runtime(seconds) : "";
+  }
   const hasAudio = typeof episode.src === "string" && episode.src.trim().length > 0;
   const currentFinal = editions.get(episode.currentFinal)?.youtubeUrl ? episode.currentFinal : null;
   const card = element("li", "story-card");
@@ -128,7 +135,7 @@ function createStoryCard(episode) {
   const badge = element("span", "cover-caption", primary ? primary.label : "Audio story");
   const play = element("span", "play");
   play.setAttribute("aria-hidden", "true");
-  const action = element("span", "cover-action", primary ? `Watch ${primary.label.toLowerCase()}` : "Listen to the story");
+  const action = element("span", "cover-action", primary ? `Watch ${primary.label}${editionTime(primary)}` : "Listen to the story");
   launch.append(badge, play, action);
   const screen = element("div", "story-screen");
   screen.id = `${episode.id}-screen`;
@@ -295,7 +302,7 @@ function createStoryCard(episode) {
       const mainUrl = edition.youtubeUrl || edition.mp4Url || edition.driveUrl;
       if (seenUrls.has(mainUrl)) continue;
       const item = element("li", "edition");
-      const label = element("span", "edition-label", edition.label + (edition.id === currentFinal ? " · Current final" : ""));
+      const label = element("span", "edition-label", edition.label + editionTime(edition) + (edition.id === currentFinal ? " · Current final" : ""));
       const inline = element("button", "edition-play", "Play here");
       inline.type = "button";
       inline.setAttribute("aria-label", `Play ${edition.label} for ${episode.label} here`);
@@ -343,6 +350,15 @@ async function loadEpisodes() {
     return;
   }
   for (const episode of episodes) episodeList.append(createStoryCard(episode));
+  if (!specialOnly) {
+    const latestTwin = episodes.find(episode => videoEditions(episode).has("twin-world"));
+    if (latestTwin) document.querySelector(".collection-nav")?.append(
+      videoLink(`Twin World · ${latestTwin.label}`, "#" + latestTwin.id)
+    );
+  }
+  // Chapter cards are created after the browser's initial fragment lookup.
+  const target = episodes.find(episode => "#" + episode.id === globalThis.location?.hash);
+  if (target) document.getElementById(target.id)?.scrollIntoView({ behavior: "instant" });
 }
 
 loadEpisodes().catch(() => {

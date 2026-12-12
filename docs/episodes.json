@@ -5,7 +5,17 @@
     "title": "The Orange Star Crystal",
     "durationSeconds": 712,
     "src": "audio/chapter-01.mp3",
+    "description": "The Twin World crew needs the orange crystal to light the way home. Nugget needs it to keep three eggs warm. Can Mateo help them both?",
+    "videoDurations": {
+      "twin-world": 646
+    },
     "videos": [
+      {
+        "id": "twin-world",
+        "availability": "private",
+        "kind": "cinematic",
+        "driveUrl": "https://drive.google.com/file/d/1ejeQjCGH4AQQD3HtKQ-JK6dVv6DIIVzn/view"
+      },
       {
         "id": "full-storyboard",
         "availability": "private",
