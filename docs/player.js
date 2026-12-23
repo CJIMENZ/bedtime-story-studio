@@ -105,6 +105,10 @@ function card(story) {
   art.setAttribute("aria-label", `${film ? "Watch" : "Listen to"} ${story.label}: ${story.title}`);
   if (story.art) {
     const image = make("img");
+    image.width = 1600;
+    image.height = 900;
+    image.loading = "lazy";
+    image.decoding = "async";
     image.src = story.art;
     image.alt = "";
     art.append(image);

@@ -7,8 +7,8 @@
 <meta name="description" content="Mateo’s Bedtime Stories: little adventures to watch or listen to before sleep.">
 <title>Mateo’s Bedtime Stories</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z' fill='%23f6b45e'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=fresh-1">
-<script defer src="player.js?v=fresh-1"></script>
+<link rel="stylesheet" href="styles.css?v=phone-polish-1">
+<script defer src="player.js?v=phone-polish-1"></script>
 </head>
 <body>
 <header id="site">
@@ -17,7 +17,7 @@
 </header>
 <main>
   <section id="tonight" class="hero" aria-labelledby="tonight-title" hidden>
-    <img id="tonight-art" alt="">
+    <img id="tonight-art" width="1600" height="900" fetchpriority="high" alt="">
     <div class="hero-text">
       <p class="tag" id="tonight-label"></p>
       <h1 id="tonight-title"></h1>
@@ -42,7 +42,7 @@
   <div class="t-bar"><h2 id="t-title"></h2><button id="t-close" aria-label="Close and go back to the stories">✕ Close</button></div>
   <div id="t-screen"></div>
   <div id="t-audio">
-    <img id="t-art" alt="">
+    <img id="t-art" width="1600" height="900" alt="">
     <div class="t-controls">
       <div class="t-buttons"><button id="t-back" aria-label="Back 15 seconds">−15</button><button id="t-play" class="go" aria-label="Play"></button><button id="t-fwd" aria-label="Forward 15 seconds">+15</button></div>
       <div class="t-time"><span id="t-now">0:00</span><input id="t-seek" type="range" min="0" value="0" step="1" aria-label="Place in the story"><span id="t-end"></span></div>
