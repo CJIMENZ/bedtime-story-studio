@@ -68,4 +68,19 @@ dialog::backdrop{background:rgba(14,10,20,.82)}
 #episodes{grid-template-columns:minmax(0,1fr)}.copy{padding:1rem}.copy h2{font-size:1.3rem}.two button{font-size:1rem;min-height:3.2rem}.play{width:4.6rem;height:4.6rem}
 #t-art{height:62%;object-fit:contain;object-position:center;opacity:1;top:0}#t-audio::after{display:none}.t-controls{padding-bottom:1.6rem}#foot{padding:0 .9rem .6rem}}
 @media (max-width:360px){#site .logo span{display:none}}
+/* Phones and small tablets, either way up: no text under 16px, every tap target at least 44px. */
+@media (max-width:1100px){
+#site a,#site .logo,.tag,.about,.two button,.two small,#foot,.soon{font-size:1rem}
+#site a{display:inline-flex;align-items:center;min-height:2.75rem}
+#site .logo{white-space:normal;line-height:1.15;text-align:left}
+#foot a,.t-foot a{display:inline-flex;align-items:center;min-height:2.75rem}}
+@media (max-width:640px){#site{padding:0 .3rem}#site a{padding:0 .4rem}#site .logo{gap:.35rem;padding-left:.2rem}}
+/* A phone held sideways: the first screen keeps its buttons, and films get more of the height. */
+@media (max-height:500px) and (orientation:landscape){
+.hero{height:auto;min-height:calc(100svh - 4rem);max-height:none}.hero-text{padding:.8rem 1.2rem;gap:.4rem}h1{font-size:1.7rem}.lead{font-size:1.05rem}
+.t-bar,.t-foot{min-height:0;padding-top:.3rem;padding-bottom:.3rem}#theatre button{min-height:2.75rem;padding-top:.3rem;padding-bottom:.3rem}
+#t-play{width:5rem;height:5rem}.t-controls{gap:.4rem;padding-top:.3rem;padding-bottom:.3rem}}
+/* Keep clear of the notch and the home bar (the page asks for the whole screen). */
+body,#theatre{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#foot{padding-bottom:max(.6rem,env(safe-area-inset-bottom))}.t-foot{margin-bottom:env(safe-area-inset-bottom)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
