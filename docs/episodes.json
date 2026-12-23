@@ -1,0 +1,42 @@
+[
+  {
+    "id": "chapter-01",
+    "label": "Chapter 1",
+    "title": "The Orange Star Crystal",
+    "description": "The crew needs the orange crystal to light the way home. Nugget needs it to keep three eggs warm. Can Mateo help them both?",
+    "art": "art/chapter-01.jpg",
+    "durationSeconds": 658,
+    "src": "audio/chapter-01.mp3",
+    "film": { "youtubeUrl": "https://www.youtube.com/watch?v=pz7bWyfzRts", "durationSeconds": 658, "verifiedOn": "2026-12-23" }
+  },
+  {
+    "id": "chapter-02",
+    "label": "Chapter 2",
+    "title": "The Train That Went Around Twice",
+    "description": "The Moonlight Train is bringing lanterns to the dinosaur parade, and it’s lost in the mist. Mateo has a brass whistle and very good ears.",
+    "art": "art/chapter-02.jpg",
+    "durationSeconds": 686,
+    "src": "audio/chapter-02.mp3",
+    "film": { "youtubeUrl": "https://www.youtube.com/watch?v=mgqAVPn8qYk", "durationSeconds": 686, "verifiedOn": "2026-12-23" }
+  },
+  {
+    "id": "chapter-03",
+    "label": "Chapter 3",
+    "title": "The Great Galaxy Rally",
+    "description": "The rocket turns into a race car! Can the crew reach the top of Telescope Hill before the blue comet goes by?",
+    "art": "art/chapter-03.jpg",
+    "durationSeconds": 696,
+    "src": "audio/chapter-03.mp3",
+    "film": { "youtubeUrl": "https://www.youtube.com/watch?v=O--jHxfFGew", "durationSeconds": 696, "verifiedOn": "2026-12-23" }
+  },
+  {
+    "id": "chapter-04",
+    "label": "Chapter 4",
+    "title": "The Floating Dinosaur Playground",
+    "description": "A whole playground has floated away with five little dinosaurs on it. Mateo follows the red footprints across the sky.",
+    "art": "art/chapter-04.jpg",
+    "durationSeconds": 751,
+    "src": "audio/chapter-04.mp3",
+    "film": { "youtubeUrl": "https://www.youtube.com/watch?v=It-fMB82jok", "durationSeconds": 751, "verifiedOn": "2026-12-23" }
+  }
+]

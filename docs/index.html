@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17121f">
+<meta name="description" content="Mateo’s Bedtime Stories: little adventures to watch or listen to before sleep.">
+<title>Mateo’s Bedtime Stories</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z' fill='%23f6b45e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=fresh-1">
+<script defer src="player.js?v=fresh-1"></script>
+</head>
+<body>
+<header id="site">
+  <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z"/></svg><span>Mateo’s Bedtime Stories</span></a>
+  <nav aria-label="Main"><a href="#stories">Stories</a><a href="#chapter-05">Coming next</a></nav>
+</header>
+<main>
+  <section id="tonight" class="hero" aria-labelledby="tonight-title" hidden>
+    <img id="tonight-art" alt="">
+    <div class="hero-text">
+      <p class="tag" id="tonight-label"></p>
+      <h1 id="tonight-title"></h1>
+      <p class="lead" id="tonight-text"></p>
+      <div class="cta"><button class="go" id="tonight-watch"></button><button id="tonight-listen"></button></div>
+    </div>
+  </section>
+  <p id="status" role="status"></p>
+  <noscript><p class="plain">Turn on JavaScript for the player, or listen here: <a href="audio/chapter-01.mp3">Chapter 1</a>, <a href="audio/chapter-02.mp3">Chapter 2</a>, <a href="audio/chapter-03.mp3">Chapter 3</a>, <a href="audio/chapter-04.mp3">Chapter 4</a>.</p></noscript>
+  <section id="stories" aria-label="Stories">
+    <ol id="episodes">
+      <li class="card next" id="chapter-05">
+        <div class="art"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#231c3d"/><circle cx="236" cy="50" r="24" fill="#f6d9a4"/><circle cx="247" cy="43" r="21" fill="#231c3d"/><g fill="#f6d9a4"><circle cx="48" cy="32" r="1.8"/><circle cx="96" cy="58" r="1.4"/><circle cx="150" cy="26" r="1.8"/><circle cx="184" cy="66" r="1.3"/><circle cx="290" cy="82" r="1.6"/><circle cx="22" cy="78" r="1.3"/></g><path d="M0 112q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V180H0z" fill="#2c4a78"/><path d="M-20 134q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V180H-20z" fill="#23608a"/><path d="M0 157q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V180H0z" fill="#2b7f96"/></svg><span class="soon">Coming next</span></div>
+        <div class="copy"><p class="tag">Chapter 5</p><h2>The Secret of the Singing Sea</h2><p class="about">We’re still making this one.</p></div>
+      </li>
+    </ol>
+  </section>
+</main>
+<footer id="foot"><span>Made for my kids by Christian Jimenez-Escorcia</span><span><a href="https://github.com/CJIMENZ/bedtime-story-studio">About this project</a><a href="https://cjimenz.github.io/ai-future/">AI Future</a></span></footer>
+
+<dialog id="theatre" aria-labelledby="t-title">
+  <div class="t-bar"><h2 id="t-title"></h2><button id="t-close" aria-label="Close and go back to the stories">✕ Close</button></div>
+  <div id="t-screen"></div>
+  <div id="t-audio">
+    <img id="t-art" alt="">
+    <div class="t-controls">
+      <div class="t-buttons"><button id="t-back" aria-label="Back 15 seconds">−15</button><button id="t-play" class="go" aria-label="Play"></button><button id="t-fwd" aria-label="Forward 15 seconds">+15</button></div>
+      <div class="t-time"><span id="t-now">0:00</span><input id="t-seek" type="range" min="0" value="0" step="1" aria-label="Place in the story"><span id="t-end"></span></div>
+      <p id="t-note" role="status"></p>
+    </div>
+  </div>
+  <div class="t-foot"><button id="t-switch"></button><a id="t-link" target="_blank" rel="noopener"></a></div>
+</dialog>
+
+<dialog id="resting" aria-labelledby="r-title">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M21 4a12 12 0 1 0 7 17A10 10 0 0 1 21 4z"/></svg>
+  <h2 id="r-title">This chapter is resting</h2>
+  <p>It’s tucked in for now. These stories are awake.</p>
+  <button class="go" id="r-go">See the stories</button>
+</dialog>
+</body>
+</html>
